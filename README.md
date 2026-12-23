@@ -2,8 +2,6 @@
 
 PR と issue を、忙しくて文脈を共有していない人が読める形で書くための、Claude Code の skill です。
 
-Claude Code skills for writing pull requests and issues that a busy reader can act on. The skills are written in Japanese and produce Japanese text.
-
 ## 何が変わるか
 
 やったことを並べた本文では、なぜ要る変更で、何が嬉しいのかが読み手に伝わりません。
