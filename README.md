@@ -52,9 +52,30 @@ issue は、まだ何も決まっていない段階で起票することが多�
 
 ## 入れ方
 
-skill のフォルダを、`references/` ごと写します。
+### npx で入れる
 
-自分だけで使うとき:
+[skills](https://github.com/vercel-labs/skills) のコマンドで入れられます。入れる skill と置き場は、途中で聞かれます。
+
+```bash
+npx skills add miyakoshi-3854/writing-skills
+```
+
+置き場を先に決めるときは、オプションを付けます。
+
+```bash
+# いまのプロジェクトの .claude/skills/ に入れる（チームで使うとき。入ったフォルダを commit する）
+npx skills add miyakoshi-3854/writing-skills --project
+
+# 自分のすべてのプロジェクトで使う
+npx skills add miyakoshi-3854/writing-skills --global
+
+# 片方だけ入れる
+npx skills add miyakoshi-3854/writing-skills --skill writing-pr
+```
+
+### 手で写す
+
+skill のフォルダを、`references/` ごと写します。
 
 ```bash
 git clone https://github.com/miyakoshi-3854/writing-skills.git
