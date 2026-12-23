@@ -1,99 +1,78 @@
 # writing-skills
 
-A collection of [Claude Skills](https://www.anthropic.com/claude) for writing pull requests and issues that a busy reader can act on. The skills are written in Japanese and produce Japanese text.
+PR と issue を、忙しくて文脈を共有していない人が読める形で書くための、Claude Code の skill です。
 
-忙しくて文脈を共有していない読み手が、冒頭で要点をつかみ、本文で判断の理由を追える PR と issue を書くための [Claude Skills](https://www.anthropic.com/claude) のコレクションです。skill は日本語で書かれていて、日本語の本文を書きます。
+Claude Code skills for writing pull requests and issues that a busy reader can act on. The skills are written in Japanese and produce Japanese text.
 
----
+## 何が変わるか
 
-## Skills
+やったことを並べた本文では、なぜ要る変更で、何が嬉しいのかが読み手に伝わりません。
 
-### writing-pr
+> 日付の選択を標準の入力欄に置き換えた。ライブラリを削除した。
 
-**EN**: Writes a pull request title and body. The opening states why the change is needed, what was done, and what is gained. The body records the decisions made, the trade-offs, and what was not verified. Every claim in the body is checked against something that was actually verified.
+この skill は、冒頭を「したいこと → やったこと → 得られること」の順で書きます。冒頭だけ読んで帰る人にも、やる価値のある変更かどうかが分かります。
 
-**JA**: PR のタイトルと本文を書きます。冒頭に「したいこと → この PR でやったこと → 得られること」を書き、本文に、決めたこと・引き換え・確かめていないことを残します。本文で言い切ったことに、確かめが対応しているかを突き合わせます。
+> 日付の選択を、キーボードだけでも操作でき、更新の止まったライブラリに頼らない形にしたい。
+> この PR では、日付の選択をブラウザ標準の入力欄に置き換え、ライブラリを外した。読み込む量が 98 KB 減り、キーボードで日付を選べるようになる。
 
-**Trigger examples (JA)**: `PR書いて`, `PR出して`, `PRの説明を直して`, `本文を差分に合わせて`
+そのあとに、判断の理由、引き換えに悪くなること、確かめたこと、確かめていないことが続きます。
 
----
+## 入っている skill
 
-### writing-issue
+| skill | 何をするか | 呼び方の例 |
+|---|---|---|
+| [writing-pr](skills/writing-pr/SKILL.md) | PR のタイトルと本文を書く。本文で言い切ったことに、確かめが対応しているかを突き合わせる | 「PR 書いて」「PR の説明を直して」「本文を差分に合わせて」 |
+| [writing-issue](skills/writing-issue/SKILL.md) | issue を書く。先に今のコードを調べ、決めることを答えられる問いにして人に返す | 「issue 書いて」「これ issue にしておいて」「決めることまとめて」 |
 
-**EN**: Writes an issue. It investigates the current code first, turns what has to be decided into answerable questions, and leaves the decisions to people. An issue can stop at any stage: filed only, partly decided, ready to implement, or closed without doing it. The opening always says how far things are decided.
+2 つはつながっています。issue に書いた「なぜ要るか」が、PR の冒頭の 1 文目になります。何を作るかの判断は issue に、どう作ったかの判断は PR に書きます。
 
-**JA**: issue を書きます。先に今のコードを調べ、決めることを答えられる問いにして人に返し、結論は埋めません。起票だけして止まる、一部だけ決まる、全部決まって実装に進む、やらないと決めて閉じる、のどこで止まっても、冒頭を読めば今どこまで決まっているかが分かる形にします。
-
-**Trigger examples (JA)**: `issue書いて`, `これissueにしておいて`, `検討issue`, `決めることまとめて`
-
----
-
-## What the skills aim for / ねらい
+## 考え方
 
 - **冒頭だけ読めば分かる。** なぜ要るか、何をしたか、何が得られるか、どこを見ればよいか
-- **分かっていることは言い切り、分かっていないことは言い切らない。** 確かめていないことを、確かめたように書かない
-- **決めるのは人。** 決まっていないことを Claude が埋めない。問いにして返す
-- **書くことが無い見出しは立てない。** 同じことを 2 回書かない
+- **分かっていることは言い切り、分かっていないことは言い切らない。** 確かめていないことを、確かめたように書かない。まだ見ていない結果は「〜のはず。まだ見ていない」と書く
+- **決めるのは人。** 決まっていないことを Claude が埋めない。番号を振った問いにして返す
+- **やっていないことは、隠さず名前を付けて書く。** 「確かめていないこと」「この PR でやらないこと」「引き換えに変わること」を、「備考」にまとめない
+- **書くことが無い見出しは立てない。** 同じことを 2 回書かない。色を 1 か所直す PR は、2 文で足りる
 
-`references/examples.md` に、架空の変更で書いた本文の例があります。
+## issue は途中で止まってよい
 
----
+issue は、まだ何も決まっていない段階で起票することが多く、1 回で書き終わるとは限りません。writing-issue は、次のどこで止まってもよいように書きます。
 
-## How to Use / 使い方
+1. 起票だけして止まる（検討はあとでする）
+2. 検討事項の一部だけが決まる
+3. 全部決まり、実装に進む
+4. やらないと決めて閉じる
 
-### Quick install with npx
+どこで止まっても、冒頭を読めば今どこまで決まっているかが分かります。同じ 1 本の issue がこの順に進む様子を、[例](skills/writing-issue/references/examples.md) に書いてあります。
 
-Install both skills:
+## 例
 
-```bash
-npx skills add miyakoshi-3854/writing-skills/skills
-```
+架空の変更で書いた本文の例です。
 
-Or install one by name:
+- [PR の例](skills/writing-pr/references/examples.md): 新機能、リファクタ、不具合の直し、小さな変更
+- [issue の例](skills/writing-issue/references/examples.md): 小さな不具合、検討が要る、作業、親
 
-```bash
-npx skills add miyakoshi-3854/writing-skills/skills --skill <skill-name>
-```
+## 入れ方
 
-### Manual install (Claude Code)
+skill のフォルダを、`references/` ごと写します。
 
-Copy the skill folder, including `references/`, into your skills directory.
-
-skill のフォルダを、`references/` ごと skills の置き場に写します。
+自分だけで使うとき:
 
 ```bash
 git clone https://github.com/miyakoshi-3854/writing-skills.git
 cp -R writing-skills/skills/writing-pr writing-skills/skills/writing-issue ~/.claude/skills/
 ```
 
-To share them with a team, put them in the repository's `.claude/skills/` instead.
+チームで使うときは、同じ 2 つのフォルダを、リポジトリの `.claude/skills/` に置きます。
 
-チームで使うときは、リポジトリの `.claude/skills/` に置きます。
+## リポジトリごとの決まり
 
-### Repository conventions / リポジトリごとの決まり
+skill には、特定のプロジェクトの決まりは入っていません。リポジトリにある決まり（`CLAUDE.md`、`CONTRIBUTING.md`、PR や issue のテンプレート）と、最近の PR・issue に合わせて書きます。
 
-The skills contain no project-specific rules. They follow the conventions they find in the repository (`CLAUDE.md`, `CONTRIBUTING.md`, PR and issue templates, recent PRs and issues). Write your own rules there, for example title prefixes or who decides open questions.
+次のようなことは、リポジトリの `CLAUDE.md` に書いておくと、skill がそれに従います。
 
-skill には、特定のプロジェクトの決まりは入っていません。リポジトリにある決まり（`CLAUDE.md`、`CONTRIBUTING.md`、PR や issue のテンプレート、最近の PR と issue）に合わせて書きます。タイトルの頭に付けるものや、決まっていないことを誰に持ち上げるかは、そこに書いてください。
-
----
-
-## Structure / 構成
-
-```
-writing-skills/
-└── skills/
-    ├── writing-issue/
-    │   ├── SKILL.md
-    │   └── references/
-    │       └── examples.md
-    └── writing-pr/
-        ├── SKILL.md
-        └── references/
-            └── examples.md
-```
-
----
+- タイトルの頭に付けるもの（`fix(scope):`、`【検討】` など）
+- 決まっていないことを、誰に持ち上げるか
 
 ## License
 
